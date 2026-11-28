@@ -44,7 +44,7 @@ export default async function Home() {
           </p>
         </div>
         
-        <pre>{JSON.stringify(hobbies, null, 2)}</pre>
+        <a href="/hobbies">Hobbies</a>
 
         <form action={logout}>
           <button type="submit">Log out</button>
