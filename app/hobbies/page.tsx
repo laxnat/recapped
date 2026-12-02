@@ -1,7 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
-import { createHobby } from "./actions";
+import { createHobby, updateHobby, deleteHobby } from "./actions";
 import { logout } from "../logout/actions";
-import { log } from "console";
 
 export default async function HobbiesPage({
     searchParams,
@@ -31,7 +30,19 @@ export default async function HobbiesPage({
 
             <ul>
                 {hobbies?.map((hobby) => (
-                    <li key={hobby.id}>{hobby.name}</li>
+                    <li key={hobby.id}>
+                        <form style={{ display: "inline "}}>
+                            <input type="hidden" name="id" value={hobby.id} />
+                            <input 
+                                name="name"
+                                defaultValue={hobby.name}
+                                maxLength={50}
+                                required
+                            />
+                            <button formAction={updateHobby}>Rename</button>
+                            <button formAction={deleteHobby}>Delete</button>
+                        </form>
+                    </li>
                 ))}
             </ul>
 
